@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.idea/
+.DS_Store
+.venv/
+
+# Private configuration, runtime handoffs, and local exports.
+.env
+.env.*
+!.env.example
+profiles/*.local.toml
+profiles/profile.toml
+progress/
+gate-results/
+*.zip
+*.tar.gz
+
+# Exuno rollback snapshots are local and may contain private configuration.
+.ai/backups/
+.ai/.pending-resolutions.yaml
+
+# Personal project overrides; shared generated agent files are committed.
+.claude/settings.local.json

@@ -1,0 +1,204 @@
+# Copy outside the repository and replace these generic values.
+# Launcher symlink directory (default: ${HOME}/.local/bin).
+bin_dir = "${HOME}/.local/bin"
+# Project scope root (default: unset).
+# project_dir = "${HOME}/projects/example"
+
+[providers.claude]
+# Include this provider (default: true).
+enabled = true
+# Executable to detect and launch (default: claude).
+# binary = "claude"
+# Minimum required version (default: unset).
+# min_version = "1.0.0"
+# Seconds allowed for the provider's --version command (default: 5).
+# detection_timeout_seconds = 5
+# Extra plugin skill inventory roots (default: []).
+# plugin_skill_roots = []
+# Extra bundled skill inventory roots (default: []).
+# bundled_skill_roots = []
+[providers.claude.mcp-default-off]
+# Launcher name (required when enabled; no default).
+launcher = "claude-context"
+# [providers.claude.instruction-files]
+# Additional global instructions source (default: unset).
+# addition = "claude-addition.md"
+
+[providers.codex]
+# Include this provider (default: true).
+enabled = true
+# Executable to detect and launch (default: codex).
+# binary = "codex"
+# Minimum required version (default: unset).
+# min_version = "1.0.0"
+# Seconds allowed for the provider's --version command (default: 5).
+# detection_timeout_seconds = 5
+# Extra plugin skill inventory roots (default: []).
+# plugin_skill_roots = []
+# Extra bundled skill inventory roots (default: []).
+# bundled_skill_roots = []
+[providers.codex.mcp-default-off]
+# Launcher name (required when enabled; no default).
+launcher = "codex-context"
+# [providers.codex.instruction-files]
+# Additional global instructions source (default: unset).
+# addition = "codex-addition.md"
+
+[providers.copilot]
+# Include this provider; it supports only instruction-files, user scope (default: true).
+enabled = true
+# Executable to detect (default: copilot).
+# binary = "copilot"
+# Minimum required version (default: unset).
+# min_version = "1.0.0"
+# Seconds allowed for --version (default: 5).
+# detection_timeout_seconds = 5
+[providers.opencode]
+# Include this detection-only provider (default: true).
+enabled = true
+# Executable to detect (default: opencode).
+# binary = "opencode"
+# Minimum required version (default: unset).
+# min_version = "1.0.0"
+# Seconds allowed for --version (default: 5).
+# detection_timeout_seconds = 5
+
+# Provider feature tables can override feature settings below.
+# New optional settings are omitted from generated configs unless explicitly set.
+[features.mcp-default-off]
+# Enable this feature (default: false, as for every feature).
+enabled = true
+# JSON native-support probe endpoint (default: unset; also supported by other base-feature probes).
+# probe_endpoint = "https://example.invalid/context-probe"
+# Seconds allowed for the optional HTTP probe (default: 5; shared by base-feature probes).
+# probe_timeout_seconds = 5
+# Shell rc file to receive aliases (default: unset).
+# rc_file = "${HOME}/.shellrc"
+# Alias names for the provider launcher (default: []; requires rc_file).
+# aliases = []
+
+[features.skill-visibility]
+# Enable skill policy ownership (default: false).
+enabled = true
+# Install these skills before enabling their policies.
+# Hide skills the profile doesn't name, at each launcher start: visible or hidden (default: visible).
+# new_skills = "hidden"
+# Skills that stay visible when new_skills is hidden (default: []).
+# keep = ["example"]
+# User-scope skill policies: on, name_only, user_only, off (default: {}).
+# [features.skill-visibility.user]
+# example = "name_only"
+# Project-scope skill policies (default: {}).
+# [features.skill-visibility.project]
+# example = "user_only"
+# Explicit source directory per skill (default: {}).
+# [features.skill-visibility.paths]
+# example = "${HOME}/skills/example"
+
+[features.instruction-files]
+# Enable instruction file ownership (default: false).
+enabled = true
+# Global source file; owns the entire target and restores its original (default: unset).
+user_source = "instructions.example.md"
+# Project source file (default: unset).
+# project_source = "${HOME}/instructions/project.md"
+# Additional global source, normally set per provider above (default: unset).
+# addition = "addition.md"
+
+[features.retired-files]
+# Enable retirement of named files (default: false).
+enabled = false
+# Absolute paths to retire; missing files and symlink paths are skipped (default: []).
+paths = []
+# paths = ["${HOME}/.claude/rules/old-policy.md", "~/.codex/old-instructions.md"]
+
+[features.output-style]
+# Enable output style ownership (default: false).
+enabled = true
+# Default style; Codex supports only plain (default: plain).
+default = "plain"
+# Project style overrides; Claude accepts exact, case-sensitive names (default: {}).
+# [features.output-style.projects]
+# "${HOME}/projects/example" = "Learning" # Claude local override; unsupported on Codex.
+
+[features.context-checkpoint]
+# Enable checkpoint hooks (default: false).
+enabled = true
+# Context token threshold before reserve subtraction (default: 300000).
+threshold_tokens = 300000
+# Headroom below the threshold (default: 0; this example reserves 30000).
+reserve_tokens = 30000
+# Context growth after a handoff write that requires refresh (default: 50000).
+# refresh_growth_tokens = 50000
+# Maximum handoff age at compaction when usage is unknown (default: 300).
+freshness_seconds = 300
+# Maximum transcript/cached usage age in seconds (default: 300).
+usage_freshness_seconds = 300
+# Hook worker timeout in seconds (default: 5).
+timeout_seconds = 5
+# Seconds to reap a killed hook worker (default: 1).
+# cleanup_timeout_seconds = 1
+# Extra seconds above the worker timeout for verify (default: 2).
+# verification_grace_seconds = 2
+# Optional provider auto-compaction ceiling, at least threshold_tokens (default: unset).
+# auto_compact_ceiling_tokens = 300000
+# Maximum blocks per reason or growth-refresh window (default: 1; stop retries still fail open).
+# block_limit = 1
+# Handoff directory relative to the first session cwd (default: progress).
+# progress_dir = "progress"
+# Required nonempty Markdown headings (default shown).
+# required_sections = ["Goal", "Findings/Decisions", "Open questions", "Next step"]
+# Prefix for turn-end block advice (default shown; empty allowed).
+# checkpoint_prefix = "Save a checkpoint; "
+# Prefix for pre-compaction block advice (default shown; empty allowed).
+# compaction_prefix = "Before compaction, save a handoff; "
+# Advice when no safe session id is available (default shown).
+# missing_session_message = "session id is unavailable"
+# Missing handoff advice template; supports {path} (default shown).
+# write_message = "write {path}"
+# Stale handoff advice template; supports {path} (default shown).
+# refresh_message = "refresh {path}"
+# Growth refresh advice template; supports {path} and {growth} (default shown).
+# growth_refresh_message = "refresh {path} (context grew {growth} tokens since it was written)"
+# Prefix before the comma-separated missing headings (default shown; empty allowed).
+# missing_sections_prefix = "fill sections: "
+
+[features.tool-nudge]
+# Enable tool advice hooks (default: false).
+enabled = true
+# Hook worker timeout in seconds (default: 5).
+timeout_seconds = 5
+# Seconds to reap a killed hook worker (default: 1).
+# cleanup_timeout_seconds = 1
+# Extra seconds above the worker timeout for verify (default: 2).
+# verification_grace_seconds = 2
+# Maximum command words inspected for marker-bearing folders (default: 40).
+# command_word_limit = 40
+# Ordered advice rules (default: []).
+[[features.tool-nudge.rules]]
+# Repository-relative marker file (required per rule; no default).
+marker = "project.marker"
+# Command pattern that triggers advice (required per rule; no default).
+command_regex = '\bgrep\b.*\bSymbol\b'
+# Skip commands matching this pattern (default: empty string).
+exclude_regex = '\.(sql|md)\b'
+# Advice injected as additional context (required per rule; no default).
+advice = "Use your code navigation tool to inspect symbol references."
+
+[features.fleet]
+# Enable this optional integration probe (default: false).
+enabled = false
+# Integration executable name (default: fleet).
+binary = "fleet"
+
+# Optional explicit-only orchestration; enable only in your private profile.
+# [features.orchestrate]
+# Enable the explicit-only orchestration skill (default: false).
+# enabled = false
+# Explicit JSON server definitions source (default: unset).
+# mcp_definitions = "${HOME}/config/mcp-definitions.json"
+# Routes by task kind (default: {}; each requires vendor, model and effort with no defaults).
+# [features.orchestrate.routing]
+# general = { vendor = "codex", model = "model-a", effort = "medium" }
+# design = { vendor = "claude", model = "model-b", effort = "medium" }
+# coding = { vendor = "codex", model = "model-a", effort = "medium" }
