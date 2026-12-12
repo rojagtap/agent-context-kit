@@ -1,6 +1,6 @@
 # agent-context-kit: start every coding-agent session with less context
 
-Your Claude Code or Codex session can use tens of thousands of tokens before you type anything. Most of that is MCP tool descriptions, skill lists and instructions you rarely need. agent-context-kit keeps them out until you ask for them, for Claude Code and Codex, from one profile you can preview and undo.
+Reduce the context used at startup by Claude Code and Codex. Your session can use tens of thousands of tokens before you type anything. Most of that is MCP tool definitions, skill lists and instructions you rarely need. agent-context-kit keeps them out until you ask for them, for Claude Code and Codex, from one profile you can preview and undo.
 
 ![Claude Code's /context on one machine: a plain start, a start through the kit's launcher with no MCP servers and only chosen skills, and a start with one named server. Real numbers from a setup with a single MCP server; the more servers and skills you have, the bigger the gap.](docs/media/context-kit.gif)
 
@@ -12,7 +12,7 @@ With a 1M-token model, my sessions started at about 10% context, roughly 100k to
 - Caches expire. Leave a session for a coffee and come back, and the next message pays for everything again: 100k of setup plus whatever the session has built up.
 - Most of it is there "just in case". Every MCP server you connected adds its instructions and its tools to every session: the full descriptions, or at least the names where the agent defers them. Every skill adds its name and description. Every line of `CLAUDE.md` or `AGENTS.md` is loaded whether the task needs it or not.
 
-You can clean this up by hand, but each tool does it differently and in a different place. Claude Code can turn MCP servers off only per project, not for all sessions. Codex has only a global MCP list. Six months later a new project starts with everything back on, and you've forgotten the ritual. The kit turns that cleanup into a profile it applies, checks and keeps correct.
+You can clean this up by hand, but each tool does it differently and in a different place. Claude Code can turn an MCP server off per project, or block it everywhere with `deniedMcpServers`. A blocked server cannot then be turned on for one session, so there is no "off by default, on when you need it" setting. Codex has only a global MCP list. Six months later a new project starts with everything back on, and you've forgotten the ritual. The kit turns that cleanup into a profile it applies, checks and keeps correct.
 
 ## What it does
 
