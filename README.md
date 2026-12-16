@@ -1,6 +1,6 @@
 # agent-context-kit: start every coding-agent session with less context
 
-Reduce the context used at startup by Claude Code and Codex. Your session can use tens of thousands of tokens before you type anything. Most of that is MCP tool definitions, skill lists and instructions you rarely need. agent-context-kit keeps them out until you ask for them, for Claude Code and Codex, from one profile you can preview and undo.
+Reduce the context used at startup by Claude Code and Codex. Your session can use tens of thousands of tokens before you type anything. Most of that is MCP tool definitions, skill lists and instructions you rarely need. agent-context-kit keeps them out until you ask for them, from one profile you can preview and undo. Claude Code and Codex get every feature. GitHub Copilot CLI gets only the shared instructions file for now, and OpenCode is only detected; see [which agent gets what](#which-agent-gets-what).
 
 ![Claude Code's /context on one machine: a plain start, a start through the kit's launcher with no MCP servers and only chosen skills, and a start with one named server. Real numbers from a setup with a single MCP server; the more servers and skills you have, the bigger the gap.](docs/media/context-kit.gif)
 
@@ -16,7 +16,7 @@ You can clean this up by hand, but each tool does it differently and in a differ
 
 ## What it does
 
-Turn on only the features you want. Each one works for Claude Code and Codex unless noted.
+Turn on only the features you want. Each one works for Claude Code and Codex unless noted. Copilot CLI and OpenCode support is listed [below](#which-agent-gets-what).
 
 | Feature | What it saves or does |
 |---|---|
@@ -29,6 +29,21 @@ Turn on only the features you want. Each one works for Claude Code and Codex unl
 | `output-style` | Ask for plain, short answers in both tools. |
 | `orchestrate` | An opt-in `/orchestrate` skill that plans a task, routes each piece to the vendor, model and effort you chose, and briefs workers through [Fleet](https://github.com/rojagtap/fleet). |
 | `fleet` | Detects an optional Fleet install. |
+
+### Which agent gets what
+
+| | Claude Code | Codex | Copilot CLI | OpenCode |
+|---|---|---|---|---|
+| `mcp-default-off` and launchers | yes | yes | no | no |
+| `skill-visibility` | yes | yes, with fewer states: a hidden skill may be turned off | no | no |
+| `tool-nudge` and `context-checkpoint` hooks | yes | yes | no | no |
+| `instruction-files` | yes, user and project | yes, user and project | yes, user file only (`~/.copilot/copilot-instructions.md`) | no |
+| `output-style` | yes, named styles and per project | yes | no | no |
+| `orchestrate` skill | yes | yes | no | no |
+| `report` reads its session logs | yes | yes | no | no |
+| `doctor` shows if it is installed (when listed in the profile) | yes | yes | yes | yes |
+
+The `orchestrate` skill runs in Claude Code or Codex, but its workers can be any agent [Fleet](https://github.com/rojagtap/fleet) can start, Copilot CLI and OpenCode included. Each agent is one adapter in `kit/adapters/`, so more support can be added per agent.
 
 And for every feature:
 
@@ -128,7 +143,7 @@ The kit backs up each file on its first write. For files it owns outright, it re
 
 - **Restore covers only what the kit manages.** It is not a whole-home rollback. Keep state, backups and plan output private: they can contain credentials.
 - **`instruction-files` owns the whole target file.** It replaces `CLAUDE.md` or `AGENTS.md` with what you write in your source file. Review that file before turning it on.
-- **Provider support differs.** Claude Code and Codex get every feature. Copilot gets only user instructions. OpenCode is detection-only. Codex has fewer skill states than Claude Code, so a hidden skill may be turned off there instead of staying callable by name. Run `agent-context-kit doctor` to see what applies to you, and `agent-context-kit inventory` to list your skills.
+- **Provider support differs.** Claude Code and Codex get every feature. Copilot CLI gets only user instructions. OpenCode is detection-only. Codex has fewer skill states than Claude Code, so a hidden skill may be turned off there instead of staying callable by name. See [which agent gets what](#which-agent-gets-what). Run `agent-context-kit doctor` to see what applies to you, and `agent-context-kit inventory` to list your skills.
 - **The kit doesn't install agent CLIs.** Missing ones show as `pending`. Hooks and launchers need `python3` (3.9+) on PATH. Review Codex hooks in `/hooks` if Codex asks.
 - **Hooks fail open.** A hook that crashes or times out says nothing and never blocks your session. Set `ACK_DISABLE=all` to turn them off for a session.
 
